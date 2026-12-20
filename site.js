@@ -59,7 +59,7 @@ if ('IntersectionObserver' in window) {
 }
 
 const stage = document.querySelector('.stage');
-if (stage) {
+if (stage.querySelectorAll('.ticket').length > 1) {
   const links = [...stage.querySelectorAll('.ticket')];
   const art = document.querySelector('#art');
   const current = document.querySelector('#current');
@@ -68,6 +68,7 @@ if (stage) {
   let selected = 0;
   let touchStart;
   let request = 0;
+  stage.style.setProperty('--count', links.length);
   stage.querySelector('.switcher').hidden = false;
 
   async function change(direction) {
@@ -118,6 +119,7 @@ const viewer = document.querySelector('.lightbox');
 const caseView = document.querySelector('.case-view');
 const articles = [...caseView.querySelectorAll('[data-case]')];
 const mainTitle = document.title;
+const owner = document.querySelector('.foot a').textContent;
 
 function showCase() {
   const active = articles.find(item => item.dataset.case === location.hash.slice(1));
@@ -129,7 +131,7 @@ function showCase() {
   }
   for (const item of articles) item.hidden = item !== active;
   const heading = active.querySelector('h2');
-  document.title = heading.textContent + ' | Мира Волкова';
+  document.title = heading.textContent + ' | ' + owner;
   caseView.setAttribute('aria-labelledby', heading.id);
   if (!caseView.open) caseView.showModal();
   caseView.scrollTop = 0;
@@ -137,17 +139,14 @@ function showCase() {
 }
 
 // One history entry for the entire project viewer, even after cycling projects.
-for (const article of articles) {
-  const hash = '#' + article.dataset.case;
-  for (const link of document.querySelectorAll('a[href="' + hash + '"]')) {
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
-      event.preventDefault();
-      if (caseView.open) history.replaceState(history.state, '', hash);
-      else history.pushState({ fromPortfolio: true }, '', hash);
-      showCase();
-    });
-  }
+for (const link of document.querySelectorAll('.ticket, .project, .next-work')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    if (caseView.open) history.replaceState(history.state, '', link.hash);
+    else history.pushState({ fromPortfolio: true }, '', link.hash);
+    showCase();
+  });
 }
 caseView.addEventListener('close', () => {
   if (!articles.some(item => item.dataset.case === location.hash.slice(1))) return;

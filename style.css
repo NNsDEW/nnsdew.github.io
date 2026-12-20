@@ -155,7 +155,7 @@ html { scroll-padding-top: 0; scrollbar-gutter: stable }
 .intro h1 {
   margin-left: -.035em;
   font-size: clamp(88px, min(9.2vw, 16vh), 168px);
-  line-height: 1.01;
+  line-height: 1.12;
   letter-spacing: -.055em;
 }
 .intro p {
@@ -207,12 +207,16 @@ html { scroll-padding-top: 0; scrollbar-gutter: stable }
   content: "";
   display: block;
   background: var(--white);
-  width: 33.333%;
+  width: calc(100% / var(--count, 1));
   height: 100%;
   transform: translateX(var(--offset,0%));
   transition: transform .55s var(--ease-out);
 }
-.tickets { margin-left: auto }
+.tickets { margin-left: auto; min-width: 0; max-width: 100% }
+.ticket > span { min-width: 0 }
+.ticket strong, .ticket small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.ticket img, .ticket svg, .switcher { flex-shrink: 0 }
+.intro, .copy, .story, .caption, .title-row, .next-work, .foot { overflow-wrap: anywhere }
 .ticket {
   gap: var(--space-md);
   border-radius: 23px;
@@ -244,7 +248,7 @@ html { scroll-padding-top: 0; scrollbar-gutter: stable }
   .backdrop::after {
     background: linear-gradient(180deg,var(--dim),transparent 28%,transparent 55%,var(--night) 100%);
   }
-  .intro h1 { font-size: min(14.5vw,9.3svh); line-height: 1.03 }
+  .intro h1 { font-size: min(14.5vw,9.3svh) }
   .intro p { font-size: clamp(15px,3.8vw,20px); margin: var(--space-md) 0 var(--space-lg) }
   .primary { min-height: 49px; font-size: 15px; padding: 0 20px }
   .deck { gap: var(--space-sm) }
@@ -311,7 +315,8 @@ button:disabled { color: var(--color-muted); background: var(--color-paper-2); c
   height: 100%;
   object-fit: cover;
 }
-.cover img { object-position: 89% center; transition: transform .75s var(--ease-out) }
+.cover img { transition: transform .75s var(--ease-out) }
+.cover[data-demo] img { object-position: 89% center }
 .project:hover img { transform: scale(1.055) }
 .caption {
   display: grid;
@@ -346,6 +351,7 @@ button:disabled { color: var(--color-muted); background: var(--color-paper-2); c
   column-gap: 8%;
 }
 .portrait { aspect-ratio: 4/5 }
+.bio .copy:only-child { grid-column: 1 / -1; margin-inline: auto }
 .copy { max-width: 550px }
 .copy p, .story p { font-size: clamp(17px,1.28vw,22px); line-height: 1.55 }
 .copy p, .story p + p { margin-top: var(--space-lg) }
@@ -357,6 +363,7 @@ button:disabled { color: var(--color-muted); background: var(--color-paper-2); c
 .title-row p, .next-work span { font-size: var(--text-lead) }
 .zoom { position: relative; cursor: zoom-in }
 .zoom img { width: 100%; height: auto }
+.zoom + .zoom { margin-top: var(--gap-columns) }
 .magnify, .close {
   position: absolute;
   inset: auto var(--space-lg) var(--space-lg) auto;
@@ -376,7 +383,7 @@ button:disabled { color: var(--color-muted); background: var(--color-paper-2); c
   justify-content: space-between;
 }
 .story h3 { max-width: 16ch; line-height: 1.17; font-size: clamp(32px,3.8vw,68px) }
-.story div { max-width: 58ch }
+.story > :only-child { grid-column: 1 / -1 }
 .next-work { align-items: center; padding-top: var(--section-gap-s) }
 .next-work strong { font: 400 var(--text-section) var(--font-display); letter-spacing: -.04em; margin-left: auto }
 .next-work:hover svg { transform: translateX(6px) }
@@ -405,7 +412,7 @@ dialog::backdrop { background: var(--night-overlay) }
 @media (max-width: 900px) {
   .gallery, .bio, .story { grid-template-columns: minmax(0,1fr); row-gap: var(--space-xl) }
   .cover { aspect-ratio: 1.4 }
-  .cover img { object-position: 98% center }
+  .cover[data-demo] img { object-position: 98% center }
   .portrait { aspect-ratio: 1.14 }
   .portrait img { object-position: center 32% }
   .copy { max-width: 65ch }
@@ -419,8 +426,6 @@ dialog::backdrop { background: var(--night-overlay) }
 }
 @media (max-width: 520px) {
   .cover, .portrait { aspect-ratio: 1 }
-  .cover img { object-position: 91% center }
-  .zoom img { aspect-ratio: 1; object-fit: cover }
-  .title-row + .zoom img { object-position: 91% center }
+  .cover[data-demo] img { object-position: 91% center }
   .foot span { order: 1; flex-basis: 100% }
 }

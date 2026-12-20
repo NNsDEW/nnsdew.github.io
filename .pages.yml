@@ -1,0 +1,96 @@
+media:
+  - name: images
+    label: Фотографии
+    input: images
+    output: /images
+    extensions: [jpg, jpeg, webp, png, avif, gif]
+    rename: safe
+content:
+  - name: portfolio
+    label: Проекты
+    type: file
+    path: _data/portfolio.json
+    fields:
+      - name: works
+        type: object
+        label: Работы
+        description: Перетащи карточки в нужном порядке. Первая работа открывается на главной. После сохранения сайт обновится через GitHub Pages.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: id
+            type: uuid
+            hidden: true
+          - name: slug
+            type: string
+            hidden: true
+          - name: title
+            label: Название проекта
+            type: string
+            required: true
+          - name: category
+            label: Направление дизайна
+            type: string
+          - name: cover
+            label: Обложка
+            type: image
+            required: true
+            description: Для главного экрана лучше всего подходит горизонтальное фото с главным объектом справа.
+          - name: coverAlt
+            label: Что изображено на обложке
+            description: Короткое описание для тех, кто пользуется экранным диктором.
+            type: string
+          - name: heading
+            label: Заголовок истории
+            type: string
+          - name: description
+            label: О проекте
+            type: text
+            description: Расскажи о задаче, идее и результате. Между абзацами оставляй пустую строку.
+          - name: gallery
+            label: Дополнительные фотографии
+            type: image
+            options:
+              multiple: true
+              unique: true
+  - name: profile
+    label: Профиль
+    type: file
+    path: _data/profile.json
+    fields:
+      - name: firstName
+        label: Имя
+        type: string
+        required: true
+      - name: lastName
+        label: Фамилия
+        type: string
+        required: true
+      - name: role
+        label: Подпись под именем на главной
+        type: string
+        required: true
+      - name: portrait
+        label: Фотография для раздела «Обо мне»
+        description: Подойдёт вертикальный портрет. На телефоне фотография обрезается по высоте.
+        type: image
+      - name: portraitAlt
+        label: Описание фотографии
+        type: string
+      - name: intro
+        label: Представление
+        type: text
+      - name: bio
+        label: Обо мне
+        type: text
+      - name: note
+        label: Примечание под биографией
+        type: text
+        description: Когда заменишь примеры работ и портрет своими материалами, можешь очистить это поле.
+      - name: footer
+        label: Подпись внизу страницы
+        type: string
+settings:
+  config: false
