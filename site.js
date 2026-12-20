@@ -1,24 +1,61 @@
-const sound = document.querySelector('.sound');
-const glass = window.LiquidGlass;
 if (window.AppleButtons) {
   window.AppleButtons.grow = 6;
   window.AppleButtons.lean = 4;
 }
 
-if (glass) {
-  sound.hidden = false;
-  function setSound(enabled) {
-    glass.config.sound = enabled ? .5 : 0;
-    sound.setAttribute('aria-pressed', String(enabled));
-    sound.querySelector('.sound-label').textContent = enabled ? 'Звук вкл.' : 'Звук выкл.';
-  }
-  try { setSound(sessionStorage.getItem('sound') === 'on'); } catch { setSound(false); }
-  sound.addEventListener('click', () => {
-    const on = !glass.config.sound;
-    setSound(on);
-    if (on) glass.play('drop');
-    try { sessionStorage.setItem('sound', on ? 'on' : 'off'); } catch {}
+const tabs = [...document.querySelectorAll('.tabs > a')];
+const sections = tabs.map(tab => document.querySelector(tab.hash));
+let destination = null;
+let scrollTimer;
+
+function highlight(index) {
+  if (tabs[index].hasAttribute('aria-current')) return;
+  for (const tab of tabs) tab.removeAttribute('aria-current');
+  tabs[index].setAttribute('aria-current', 'location');
+}
+
+function trackSection() {
+  const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * .35);
+  highlight(Math.max(0, index));
+}
+
+function finishScroll() {
+  destination = null;
+  clearTimeout(scrollTimer);
+  trackSection();
+}
+
+// Keep the lens on the selected tab while crossing an intermediate section.
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  const index = tabs.findIndex(tab => tab.hash === link.hash);
+  if (index < 0) continue;
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    destination = index;
+    highlight(index);
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(finishScroll, 1600);
   });
+}
+window.addEventListener('scroll', () => {
+  if (destination === null) trackSection();
+  else {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(finishScroll, 160);
+  }
+}, { passive: true });
+window.addEventListener('resize', trackSection);
+window.addEventListener('pageshow', trackSection);
+
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('enter');
+      reveal.unobserve(entry.target);
+    }
+  }, { threshold: .08 });
+  document.querySelectorAll('.project,.portrait,.copy').forEach(item => reveal.observe(item));
 }
 
 const stage = document.querySelector('.stage');
@@ -56,11 +93,11 @@ if (stage) {
     for (const item of links) item.hidden = item !== link;
     current.textContent = String(selected + 1).padStart(2, '0');
     stage.style.setProperty('--offset', selected * 100 + '%');
-    if (glass?.config.sound) glass.play('drop');
   }
   steps[0].addEventListener('click', () => change(-1));
   steps[1].addEventListener('click', () => change(1));
   document.addEventListener('keydown', event => {
+    if (document.querySelector('dialog[open]') || stage.getBoundingClientRect().bottom < innerHeight / 2) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('nav')) return;
     if (event.key === 'ArrowLeft') change(-1);
     if (event.key === 'ArrowRight') change(1);
@@ -77,7 +114,53 @@ if (stage) {
   });
 }
 
-const viewer = document.querySelector('dialog');
+const viewer = document.querySelector('.lightbox');
+const caseView = document.querySelector('.case-view');
+const articles = [...caseView.querySelectorAll('[data-case]')];
+const mainTitle = document.title;
+
+function showCase() {
+  const active = articles.find(item => item.dataset.case === location.hash.slice(1));
+  if (!active) {
+    if (viewer.open) viewer.close();
+    if (caseView.open) caseView.close();
+    document.title = mainTitle;
+    return;
+  }
+  for (const item of articles) item.hidden = item !== active;
+  const heading = active.querySelector('h2');
+  document.title = heading.textContent + ' | Мира Волкова';
+  caseView.setAttribute('aria-labelledby', heading.id);
+  if (!caseView.open) caseView.showModal();
+  caseView.scrollTop = 0;
+  caseView.querySelector('.close').focus({ preventScroll: true });
+}
+
+// One history entry for the entire project viewer, even after cycling projects.
+for (const article of articles) {
+  const hash = '#' + article.dataset.case;
+  for (const link of document.querySelectorAll('a[href="' + hash + '"]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+      event.preventDefault();
+      if (caseView.open) history.replaceState(history.state, '', hash);
+      else history.pushState({ fromPortfolio: true }, '', hash);
+      showCase();
+    });
+  }
+}
+caseView.addEventListener('close', () => {
+  if (!articles.some(item => item.dataset.case === location.hash.slice(1))) return;
+  if (history.state?.fromPortfolio) history.back();
+  else {
+    history.replaceState(null, '', '#projects');
+    document.title = mainTitle;
+    document.querySelector('#projects').scrollIntoView({ behavior: 'instant' });
+  }
+});
+window.addEventListener('hashchange', showCase);
+showCase();
+
 if (viewer?.showModal) {
   const picture = viewer.querySelector('img');
   for (const link of document.querySelectorAll('.zoom')) {

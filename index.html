@@ -9,55 +9,189 @@
   <meta property="og:image" content="https://nnsdew.github.io/images/bloom.webp">
   <link rel="icon" href="./icon.svg">
   <link rel="preload" as="font" href="./fonts/prata-cyrillic.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
   <script defer src="./vendor/liquid-glass/dist/liquid-glass.min.js"></script>
   <script defer src="./vendor/apple-buttons/apple-buttons.js"></script>
-  <script defer src="./site.js"></script>
+  <script defer src="./site.js?v=2"></script>
 </head>
-<body class="index" data-glass-source="#art">
+<body>
   <a class="skip" href="#main">К содержанию</a>
   <header class="mast container">
-      <a class="brand" href="./index.html" aria-label="Мира Волкова, главная"><svg viewBox="0 0 80 46" width="73" height="42" aria-hidden="true" fill="currentColor"><path d="M0 42V4h10l13 24L36 4h9v38h-8V17L24 42h-3L8 17v25zM47 4h9l8 24 8-24h8L66 42h-5z"/></svg></a>
-      <nav class="tabs glass" data-glass="tabs" aria-label="Разделы"><a href="./index.html" aria-current="page">Главная</a><a href="./projects.html">Проекты</a><a href="./about.html">Обо мне</a></nav>
-      <button class="sound" hidden aria-pressed="false" aria-label="Звук эффектов">
-        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="sound-label">Звук выкл.</span>
-      </button>
-    </header>
-  
-  <main class="stage" id="main">
-    <div class="backdrop">
-      <img id="art" class="art" alt="Хромированный цветок парит над горным озером на закате" src="./images/bloom.webp" fetchpriority="high">
-    </div>
-    <div class="intro container">
-      <h1>Мира<br>Волкова</h1>
-      <p>Графический дизайнер и 3D-художник</p>
-      <a class="apple-button primary" href="./projects.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Смотреть проекты</a>
-    </div>
-    <div class="deck container">
-      <div class="switcher" hidden role="group" aria-label="Листать проекты">
-        <button class="glass step" data-glass="button" aria-label="Предыдущий проект"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-        <button class="glass step" data-glass="button" aria-label="Следующий проект"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-        <span class="position" aria-hidden="true"><span id="current">01</span><span class="track"></span>03</span>
+      <a class="brand" href="#home" aria-label="Мира Волкова, главная"><svg viewBox="0 0 80 46" width="73" height="42" aria-hidden="true" fill="currentColor"><path d="M0 42V4h10l13 24L36 4h9v38h-8V17L24 42h-3L8 17v25zM47 4h9l8 24 8-24h8L66 42h-5z"/></svg></a>
+      <nav class="tabs glass" data-glass="tabs" aria-label="Разделы">
+        <a href="#home" aria-current="location">Главная</a>
+        <a href="#projects">Проекты</a>
+        <a href="#about">Обо мне</a>
+      </nav>
+  </header>
+  <main id="main">
+    <section class="stage" id="home" data-glass-source="#art" aria-label="Главная">
+      <div class="backdrop">
+        <img id="art" class="art" alt="Хромированный цветок парит над горным озером на закате" src="./images/bloom.webp" fetchpriority="high">
       </div>
-      <div class="tickets" aria-live="polite" aria-atomic="true">
-        <a class="ticket glass" href="./bloom.html" data-image="./images/bloom.webp" data-alt="Хромированный цветок парит над горным озером на закате" data-glass="panel">
-          <img src="./images/bloom-detail.webp" alt="" width="58" height="58">
-          <span><strong>Liquid Bloom</strong><small>3D-графика</small></span>
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
-        </a>
-        <a class="ticket glass" href="./forma.html" data-image="./images/forma.webp" data-alt="Янтарный флакон Forma с чёрной надписью в косом луче света" data-glass="panel" hidden>
-          <img src="./images/forma-detail.webp" alt="" width="58" height="58">
-          <span><strong>Forma</strong><small>Айдентика и упаковка</small></span>
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
-        </a>
-        <a class="ticket glass" href="./phase.html" data-image="./images/phase.webp" data-alt="Обложка журнала Phase с портретом танцовщицы в движении" data-glass="panel" hidden>
-          <img src="./images/phase-detail.webp" alt="" width="58" height="58">
-          <span><strong>Phase</strong><small>Дизайн издания</small></span>
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
-        </a>
+      <div class="intro container">
+        <h1>Мира<br>Волкова</h1>
+        <p>Графический дизайнер и 3D-художник</p>
+        <a class="apple-button primary" href="#projects"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Смотреть проекты</a>
       </div>
-    </div>
+      <div class="deck container">
+        <div class="switcher" hidden role="group" aria-label="Листать проекты">
+          <button class="glass step" data-glass="button" aria-label="Предыдущий проект"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <button class="glass step" data-glass="button" aria-label="Следующий проект"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <span class="position" aria-hidden="true"><span id="current">01</span><span class="track"></span>03</span>
+        </div>
+        <div class="tickets" aria-live="polite" aria-atomic="true">
+          <a class="ticket glass" href="#bloom" data-image="./images/bloom.webp" data-alt="Хромированный цветок парит над горным озером на закате" data-glass="panel">
+            <img src="./images/bloom-detail.webp" alt="" width="58" height="58">
+            <span><strong>Liquid Bloom</strong><small>3D-графика</small></span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          <a class="ticket glass" href="#forma" data-image="./images/forma.webp" data-alt="Янтарный флакон Forma с чёрной надписью в косом луче света" data-glass="panel" hidden>
+            <img src="./images/forma-detail.webp" alt="" width="58" height="58">
+            <span><strong>Forma</strong><small>Айдентика и упаковка</small></span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          <a class="ticket glass" href="#phase" data-image="./images/phase.webp" data-alt="Обложка журнала Phase с портретом танцовщицы в движении" data-glass="panel" hidden>
+            <img src="./images/phase-detail.webp" alt="" width="58" height="58">
+            <span><strong>Phase</strong><small>Дизайн издания</small></span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="container collection" id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Проекты</h2>
+      <div class="gallery">
+      <a class="project" href="#bloom">
+        <div class="cover"><img width="1672" height="941" decoding="async" src="./images/bloom.webp" alt="Хромированный цветок парит над горным озером на закате"></div>
+        <div class="caption">
+          <h3>Liquid Bloom</h3>
+          <span>3D-графика</span>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </div>
+      </a>
+      <a class="project" href="#forma">
+        <div class="cover"><img width="1672" height="941" decoding="async" src="./images/forma.webp" alt="Янтарный флакон Forma с чёрной надписью в косом луче света"></div>
+        <div class="caption">
+          <h3>Forma</h3>
+          <span>Айдентика и упаковка</span>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </div>
+      </a>
+      <a class="project" href="#phase">
+        <div class="cover"><img width="1672" height="941" decoding="async" src="./images/phase.webp" alt="Обложка журнала Phase с портретом танцовщицы в движении"></div>
+        <div class="caption">
+          <h3>Phase</h3>
+          <span>Дизайн издания</span>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </div>
+      </a>
+      </div>
+    </section>
+    <section class="container bio" id="about" aria-labelledby="about-heading">
+      <div class="portrait"><img src="./images/mira.webp" decoding="async" width="1122" height="1402" alt="Мира Волкова в дизайн-студии. Иллюстрация к вымышленному профилю"></div>
+      <div class="copy">
+        <h2 id="about-heading">Обо мне</h2>
+        <p class="lead">Я Мира Волкова, графический дизайнер и&nbsp;3D-художник.</p>
+        <p>Работаю с упаковкой, печатными изданиями и цифровыми образами. Обычно начинаю с материала. Смотрю, как стекло окрашивает свет или как краска ложится на бумагу.</p>
+        <p>Для журнала <a href="#phase">Phase</a> я выбрала резкий лимонный цвет к размытой фотографии. А в <a href="#bloom">Liquid Bloom</a> попробовала передать вес металла через рябь на воде.</p>
+        <a class="apple-button primary" href="#projects"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Смотреть проекты</a>
+        <p class="disclosure">Мира Волкова и проекты придуманы для демонстрации сайта. Изображения созданы с помощью ИИ.</p>
+      </div>
+    </section>
   </main>
+  <footer class="container">
+  <div class="foot">
+    <a href="#home">Мира Волкова</a>
+    <span>Демо-портфолио</span>
+    <a href="#home">Наверх</a>
+  </div>
+</footer>
+
+  <dialog class="case-view" aria-label="Проект">
+    <form method="dialog"><button class="close" aria-label="Закрыть"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+    <article class="container case" data-case="bloom" hidden>
+      <div class="title-row">
+        <h2 id="title-bloom">Liquid Bloom</h2>
+        <p>3D-графика</p>
+      </div>
+      <a href="./images/bloom.webp" class="zoom" aria-label="Увеличить обложку">
+        <img src="./images/bloom.webp" width="1672" height="941" alt="Хромированный цветок парит над горным озером на закате">
+        <span class="magnify glass"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span>
+      </a>
+      <div class="story">
+        <h3>Как заставить металл выглядеть невесомым?</h3>
+        <div>
+          <p>Я представила, что цветок на мгновение застыл между водой и небом. Чтобы связать его с пейзажем, я оставила в хроме только цвета озера, гор и заката.</p>
+          <p>На общем плане нижний лепесток почти касается воды. Вблизи этот зазор исчезает, и металл выдаёт себя только по блику на сгибе.</p>
+        </div>
+      </div>
+      <a href="./images/bloom-detail.webp" class="zoom" aria-label="Рассмотреть детали">
+        <img src="./images/bloom-detail.webp" width="1536" height="1024" loading="lazy" alt="Лепесток касается воды, на поверхности расходятся круги">
+        <span class="magnify glass"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span>
+      </a>
+      <a href="#forma" class="next-work">
+        <span>Следующий проект</span>
+        <strong>Forma</strong>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </article>
+    <article class="container case" data-case="forma" hidden>
+      <div class="title-row">
+        <h2 id="title-forma">Forma</h2>
+        <p>Айдентика и упаковка</p>
+      </div>
+      <a href="./images/forma.webp" class="zoom" aria-label="Увеличить обложку">
+        <img src="./images/forma.webp" width="1672" height="941" alt="Янтарный флакон Forma с чёрной надписью в косом луче света">
+        <span class="magnify glass"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span>
+      </a>
+      <div class="story">
+        <h3>Каким цветом пахнет тёплое дерево?</h3>
+        <div>
+          <p>Для концепта парфюма я выбрала цвет янтаря. Толстое стекло собирает свет у основания флакона, а тёмная крышка напоминает обугленное дерево.</p>
+          <p>Название занимает почти всю ширину флакона. На матовой коробке я сохранила тот же набор и сместила его выше, на уровень плечиков флакона.</p>
+        </div>
+      </div>
+      <a href="./images/forma-detail.webp" class="zoom" aria-label="Рассмотреть детали">
+        <img src="./images/forma-detail.webp" width="1536" height="1024" loading="lazy" alt="Флакон духов и бордовая коробка Forma рядом">
+        <span class="magnify glass"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span>
+      </a>
+      <a href="#phase" class="next-work">
+        <span>Следующий проект</span>
+        <strong>Phase</strong>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </article>
+    <article class="container case" data-case="phase" hidden>
+      <div class="title-row">
+        <h2 id="title-phase">Phase</h2>
+        <p>Дизайн издания</p>
+      </div>
+      <a href="./images/phase.webp" class="zoom" aria-label="Увеличить обложку">
+        <img src="./images/phase.webp" width="1672" height="941" alt="Обложка журнала Phase с портретом танцовщицы в движении">
+        <span class="magnify glass"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span>
+      </a>
+      <div class="story">
+        <h3>Как передать ритм танца на бумаге?</h3>
+        <div>
+          <p>В основе журнала о современном танце лежит контраст. Фотография с длинной выдержкой размывает контур тела, а тяжёлые буквы вверху обложки словно останавливают кадр.</p>
+          <p>На развороте фотография занимает всю левую полосу. Справа остаются заголовок и короткая колонка текста. Лимонный цвет помогает найти начало главы, даже если быстро листать журнал.</p>
+        </div>
+      </div>
+      <a href="./images/phase-detail.webp" class="zoom" aria-label="Рассмотреть детали">
+        <img src="./images/phase-detail.webp" width="1536" height="1024" loading="lazy" alt="Разворот Phase с чёрно-белой фотографией и лимонной страницей Motion">
+        <span class="magnify glass"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span>
+      </a>
+      <a href="#bloom" class="next-work">
+        <span>Следующий проект</span>
+        <strong>Liquid Bloom</strong>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </article>
+  </dialog>
+  <dialog class="lightbox" aria-label="Просмотр работы">
+    <form method="dialog"><button class="close" aria-label="Закрыть"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+    <img src="./images/bloom.webp" alt="">
+  </dialog>
 </body>
 </html>
