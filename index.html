@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Портфолио | Мира Волкова</title>
+  <meta name="description" content="Демо-портфолио графического дизайнера и 3D-художника. Liquid Bloom, Forma и Phase.">
+  <meta property="og:title" content="Портфолио | Мира Волкова">
+  <meta property="og:image" content="https://nnsdew.github.io/images/bloom.webp">
+  <link rel="icon" href="./icon.svg">
+  <link rel="preload" as="font" href="./fonts/prata-cyrillic.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/liquid-glass/dist/liquid-glass.min.js"></script>
+  <script defer src="./vendor/apple-buttons/apple-buttons.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body class="index" data-glass-source="#art">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="mast container">
+      <a class="brand" href="./index.html" aria-label="Мира Волкова, главная"><svg viewBox="0 0 80 46" width="73" height="42" aria-hidden="true" fill="currentColor"><path d="M0 42V4h10l13 24L36 4h9v38h-8V17L24 42h-3L8 17v25zM47 4h9l8 24 8-24h8L66 42h-5z"/></svg></a>
+      <nav class="tabs glass" data-glass="tabs" aria-label="Разделы"><a href="./index.html" aria-current="page">Главная</a><a href="./projects.html">Проекты</a><a href="./about.html">Обо мне</a></nav>
+      <button class="sound" hidden aria-pressed="false" aria-label="Звук эффектов">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label">Звук выкл.</span>
+      </button>
+    </header>
+  
+  <main class="stage" id="main">
+    <div class="backdrop">
+      <img id="art" class="art" alt="Хромированный цветок парит над горным озером на закате" src="./images/bloom.webp" fetchpriority="high">
+    </div>
+    <div class="intro container">
+      <h1>Мира<br>Волкова</h1>
+      <p>Графический дизайнер и 3D-художник</p>
+      <a class="apple-button primary" href="./projects.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Смотреть проекты</a>
+    </div>
+    <div class="deck container">
+      <div class="switcher" hidden role="group" aria-label="Листать проекты">
+        <button class="glass step" data-glass="button" aria-label="Предыдущий проект"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button class="glass step" data-glass="button" aria-label="Следующий проект"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <span class="position" aria-hidden="true"><span id="current">01</span><span class="track"></span>03</span>
+      </div>
+      <div class="tickets" aria-live="polite" aria-atomic="true">
+        <a class="ticket glass" href="./bloom.html" data-image="./images/bloom.webp" data-alt="Хромированный цветок парит над горным озером на закате" data-glass="panel">
+          <img src="./images/bloom-detail.webp" alt="" width="58" height="58">
+          <span><strong>Liquid Bloom</strong><small>3D-графика</small></span>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+        <a class="ticket glass" href="./forma.html" data-image="./images/forma.webp" data-alt="Янтарный флакон Forma с чёрной надписью в косом луче света" data-glass="panel" hidden>
+          <img src="./images/forma-detail.webp" alt="" width="58" height="58">
+          <span><strong>Forma</strong><small>Айдентика и упаковка</small></span>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+        <a class="ticket glass" href="./phase.html" data-image="./images/phase.webp" data-alt="Обложка журнала Phase с портретом танцовщицы в движении" data-glass="panel" hidden>
+          <img src="./images/phase-detail.webp" alt="" width="58" height="58">
+          <span><strong>Phase</strong><small>Дизайн издания</small></span>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
