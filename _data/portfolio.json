@@ -137,7 +137,7 @@
     {
       "id": "127425aa-dfc7-4f0b-aeeb-c2314a7c7d60",
       "slug": "phase",
-      "draft": true,
+      "draft": false,
       "title": "Phase",
       "category": "Дизайн издания",
       "cover": "/images/phase.webp",
