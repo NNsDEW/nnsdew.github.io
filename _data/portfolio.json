@@ -96,10 +96,10 @@
       "slug": "posters",
       "title": "Постеры на свободную тему",
       "category": "Учебное задание",
-      "cover": "/images/posters/1.jpg",
-      "coverAlt": "Красно-чёрный постер с двумя профилями",
+      "thumbnail": "/images/posters/5.jpg",
+      "cover": "/images/posters/2.jpg",
+      "coverAlt": "Розово-фиолетовый постер с фрагментами часов",
       "gallery": [
-        "/images/posters/2.jpg",
         "/images/posters/3.jpg",
         "/images/posters/4.jpg",
         "/images/posters/5.jpg"

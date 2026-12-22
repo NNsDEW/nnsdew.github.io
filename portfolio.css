@@ -127,7 +127,8 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
 }
 @media(prefers-reduced-motion:reduce){.taro-row .zoom{transition:none}}
 .case img[src*="/taro/"]{aspect-ratio:auto 3/4}
-.works img[src$="/posters/1.jpg"]{object-position:center bottom}
+.works .project[href="#posters"]::before{content:"";position:absolute;inset:-10%;background:url("./images/posters/5.jpg") center/100% 100%;filter:blur(12px)}
+.works img[src$="/posters/5.jpg"]{position:relative;object-fit:contain;width:119%;max-width:none;margin-left:-9.5%}
 .case[data-case="posters"] h2{font-size:min(9vw,80px)}
 .case[data-case="posters"] .taro-row + .zoom{display:block;margin-top:clamp(36px,5vw,84px)}
 .case[data-case="posters"] .taro-row img{aspect-ratio:auto 2480/3508}
