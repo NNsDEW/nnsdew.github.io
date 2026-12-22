@@ -43,7 +43,6 @@ main .statement{max-width:95%;margin:auto;padding-left:1.8cqw}
 .works .project:has(img[src$="/efir/card.png"]){background:linear-gradient(#94bdcd 76%,#bfcdd0)}
 .works .project img[src$="/efir/card.png"]{position:absolute;width:150%;max-width:none;height:auto;left:6.3%;top:-4%;clip-path:inset(0 44% 57.5% 0);mask-image:linear-gradient(black 40%,transparent 42.5%);transform:none}
 .works .project:has(img[src$="/efir/card.png"])::before{content:"";position:absolute;inset:42% 0 3%;background:url("./images/efir/card.png") 127.2% top / 152% auto no-repeat;mask-image:linear-gradient(to right,transparent 21.7%,#000 22.2% 78%,transparent 79%)}
-.works img[src$="/efir/card.png"] + span{display:none}
 .works span{position:absolute;inset:auto 0 0;padding:12px;background:#fffD;backdrop-filter:blur(16px);font-weight:600;transform:translateY(101%);transition:transform .3s}
 .works a:is(:hover,:focus-visible) span{transform:none}
 #about{padding:4.64cqw 0 10.92cqw}
