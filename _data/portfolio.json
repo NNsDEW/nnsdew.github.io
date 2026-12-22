@@ -92,6 +92,21 @@
       "draft": false
     },
     {
+      "id": "80be1d29-07fd-47ac-a4da-ee4228910a92",
+      "slug": "posters",
+      "title": "Постеры на свободную тему",
+      "category": "Учебное задание",
+      "cover": "/images/posters/1.jpg",
+      "coverAlt": "Красно-чёрный постер с двумя профилями",
+      "gallery": [
+        "/images/posters/2.jpg",
+        "/images/posters/3.jpg",
+        "/images/posters/4.jpg",
+        "/images/posters/5.jpg"
+      ],
+      "draft": false
+    },
+    {
       "id": "52ccefcc-07e1-4ad7-8df5-3d3e12e8947e",
       "slug": "bloom",
       "title": "Liquid Bloom",
