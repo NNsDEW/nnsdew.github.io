@@ -136,3 +136,17 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
 .case img[src*="/efir/"]{aspect-ratio:auto 3/2}
 .case .zoom img[src$="/efir/3.jpg"],.lightbox img[src$="/efir/3.jpg"]{aspect-ratio:3.18;object-fit:cover;object-position:center top;height:auto}
 .lightbox img[src$="/efir/3.jpg"]{width:min(98vw,310dvh)}
+@media(max-width:900px){
+  .case .title-row{align-items:stretch;gap:12px}
+  .case .title-row h2{font-size:clamp(30px,9vw,50px)}
+  .case .story{row-gap:20px}
+  .case .story h3{max-width:none;font-size:clamp(24px,6.8vw,32px)}
+  .case :is(h2,h3,.next-work strong){text-wrap:balance;overflow-wrap:break-word}
+  .next-work{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding-top:40px}
+  .next-work span{grid-area:1/1;font-size:16px}
+  .next-work svg{grid-area:1/2}
+  .next-work strong{grid-area:2/1/3/-1;font-size:clamp(24px,7vw,36px);line-height:1.15}
+  .case-view>form{position:sticky;top:0;z-index:4;display:flex;justify-content:flex-end;background:var(--color-paper);padding:max(8px,env(safe-area-inset-top)) var(--gutter) 8px}
+  .case-view .close{position:static;width:44px;height:44px}
+  .case{padding-block:12px max(40px,env(safe-area-inset-bottom))}
+}
