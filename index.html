@@ -19,7 +19,7 @@ layout: none
   <script defer src="./vendor/liquid-glass/dist/liquid-glass.min.js"></script>
   <script defer src="./vendor/apple-buttons/apple-buttons.js"></script>
   <script defer src="./site.js?v=5"></script>
-  <link rel="stylesheet" href="./portfolio.css?v=20">
+  <link rel="stylesheet" href="./portfolio.css?v=21">
 </head>
 <body data-owner="{{ full_name | escape }}">
   <a class="skip" href="#projects">К работам</a>
@@ -78,7 +78,7 @@ layout: none
         {%- assign parts = profile.bio | split: '**' -%}
         {%- for part in parts -%}
           {%- assign bold = forloop.index0 | modulo: 2 -%}
-          {%- if bold == 1 -%}<strong>{{ part | escape | newline_to_br }}</strong>{%- else -%}{{ part | escape | replace: 'некоммерческой', 'некоммер&shy;ческой' | newline_to_br }}{%- endif -%}
+          {%- if bold == 1 -%}<strong>{{ part | escape | newline_to_br }}</strong>{%- else -%}{{ part | escape | replace: 'некоммерческой', 'некоммер&shy;ческой' | replace: 'высшего образования «Национальный', 'высшего&nbsp;образования <br class="school-break">«Национальный' | newline_to_br }}{%- endif -%}
         {%- endfor -%}
       </mark></p>
       {% endif %}

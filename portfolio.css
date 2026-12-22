@@ -78,7 +78,9 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
  header,.statement,.software{animation:lift .9s var(--ease-out)}
  @keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 }
+@media(min-width:761px){.school-break{display:none}}
 @media(max-width:760px){
+ main .education{letter-spacing:-.014em}
  main h1,main h2{font-size:clamp(24px,5vw,36px)}
  header{position:relative;inset:auto;max-width:none;display:flex;align-items:center;justify-content:space-between;padding:22px 5% 0}
  main header h1{font-size:clamp(30px,8vw,36px);line-height:1.2}
