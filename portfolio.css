@@ -110,6 +110,9 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
 .case img[src*="/skalalab/"]{aspect-ratio:auto 16/9}
 .case[data-case="skalalab"] h2{font-size:min(9vw,80px)}
 .case .story strong{font-weight:700}
+.works img[src$="/taro/1.jpg"]{object-position:center top}
+.case[data-case="taro"] .zoom{display:block;max-width:clamp(420px,60vh,760px);margin-inline:auto}
+.case img[src*="/taro/"]{aspect-ratio:auto 3/4}
 .case img[src*="/efir/"]{aspect-ratio:auto 3/2}
 .case .zoom img[src$="/efir/3.jpg"],.lightbox img[src$="/efir/3.jpg"]{aspect-ratio:3.18;object-fit:cover;object-position:center top;height:auto}
 .lightbox img[src$="/efir/3.jpg"]{width:min(98vw,310dvh)}
