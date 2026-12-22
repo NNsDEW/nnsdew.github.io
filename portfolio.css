@@ -56,7 +56,13 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
 .contacts{padding:1.55cqw 0 10.1cqw}
 .contacts h2{margin-left:5.73%}
 .contact-list{display:grid;justify-items:center;gap:2.274cqw;margin-top:1.638cqw;font-size:2.912cqw;line-height:1.22;font-weight:500}
-.contact-list a{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:.075em}
+.contact-list{position:relative}
+.contact-list a,.copy-email{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:.075em}
+.copy-email{font:inherit;text-transform:uppercase}
+.copy-email:hover{background:linear-gradient(transparent 48%,var(--mint) 48%)}
+.copy-status,.contact-list noscript{text-transform:none;font-size:15px}
+.copy-status{position:absolute;top:calc(100% + 18px);background:var(--mint);padding:7px 14px;border-radius:20px;text-align:center;user-select:all;max-width:95%}
+.copy-status:empty{display:none}
 .floating{position:fixed;inset:0 0 auto;padding:0;visibility:hidden;opacity:0;transition:opacity .28s,visibility .28s}
 .floating.visible,.floating:focus-within{visibility:visible;opacity:1}
 .floating .tabs{top:12px;margin:0;--nav-tint:rgb(24 24 24 / 85%)}

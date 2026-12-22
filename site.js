@@ -3,6 +3,21 @@ if (window.AppleButtons) {
   window.AppleButtons.lean = 4;
 }
 
+const emailButton = document.querySelector('.copy-email');
+const copyStatus = document.querySelector('.copy-status');
+let copyTimer;
+emailButton?.addEventListener('click', async () => {
+  clearTimeout(copyTimer);
+  const email = emailButton.dataset.email;
+  try {
+    await navigator.clipboard.writeText(email);
+    copyStatus.textContent = 'Скопировано в буфер обмена';
+    copyTimer = setTimeout(() => { copyStatus.textContent = ''; }, 2500);
+  } catch {
+    copyStatus.textContent = email;
+  }
+});
+
 const tabs = [...document.querySelectorAll('.tabs > a')];
 const sections = tabs.map(tab => document.querySelector(tab.hash));
 let destination = null;

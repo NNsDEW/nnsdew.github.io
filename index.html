@@ -18,8 +18,8 @@ layout: none
   <link rel="stylesheet" href="./style.css?v=4">
   <script defer src="./vendor/liquid-glass/dist/liquid-glass.min.js"></script>
   <script defer src="./vendor/apple-buttons/apple-buttons.js"></script>
-  <script defer src="./site.js?v=4"></script>
-  <link rel="stylesheet" href="./portfolio.css?v=6">
+  <script defer src="./site.js?v=5"></script>
+  <link rel="stylesheet" href="./portfolio.css?v=7">
 </head>
 <body data-owner="{{ full_name | escape }}">
   <a class="skip" href="#projects">К работам</a>
@@ -88,7 +88,11 @@ layout: none
       <div class="contact-list">
         {% assign email = profile.email | strip %}
         {% assign telegram = profile.telegram | strip | remove_first: '@' %}
-        {% if email != blank and email != '' %}<a href="mailto:{{ email | escape }}">E-mail</a>{% else %}<span>E-mail</span>{% endif %}
+        {% if email != blank and email != '' %}
+        <button type="button" class="copy-email" data-email="{{ email | escape }}" aria-label="E-mail — скопировать адрес">E-mail</button>
+        <span class="copy-status" role="status"></span>
+        <noscript>{{ email | escape }}</noscript>
+        {% else %}<span>E-mail</span>{% endif %}
         {% if telegram != blank and telegram != '' %}<a href="https://t.me/{{ telegram | escape }}">Telegram</a>{% else %}<span>Telegram</span>{% endif %}
       </div>
     </footer>
