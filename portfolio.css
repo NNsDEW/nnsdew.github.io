@@ -112,7 +112,7 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
 .case .story strong{font-weight:700}
 .works img[src$="/taro/1.jpg"]{object-position:center top}
 .works .project[href="#albums"]{background:#d1d1d3}
-.works img[src$="/albums/vinyl.png"]{position:absolute;width:270%;max-width:none;height:auto;left:-150.4%;top:7.5%;clip-path:inset(0 0 49% 52%);transform-origin:74.2% 27.8%}
+.works img[src$="/albums/vinyl.png"]{position:absolute;width:270%;max-width:none;height:auto;aspect-ratio:16/9;left:-150.4%;top:7.5%;clip-path:inset(0 0 49% 52%);transform-origin:74.2% 27.8%}
 .case[data-case="albums"] .story{padding-top:0}
 .case[data-case="albums"] h2{font-size:min(9vw,80px)}
 .case img[src*="/albums/"]{aspect-ratio:auto 16/9}
