@@ -154,6 +154,10 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
 .case[data-case="posters"] .taro-row img{aspect-ratio:auto 2480/3508}
 .case img[src$="/posters/5.jpg"]{aspect-ratio:auto 16/9}
 .case img[src*="/efir/"]{aspect-ratio:auto 3/2}
+.case .zoom img[src$="/efir/2.jpg"],.lightbox img[src$="/efir/2.jpg"]{
+  aspect-ratio:2700/1792;object-fit:cover;object-position:center bottom;height:auto
+}
+.lightbox img[src$="/efir/2.jpg"]{width:min(98vw,147.65dvh)}
 .case .zoom img[src$="/efir/3.jpg"],.lightbox img[src$="/efir/3.jpg"]{aspect-ratio:3.18;object-fit:cover;object-position:center top;height:auto}
 .lightbox img[src$="/efir/3.jpg"]{width:min(98vw,310dvh)}
 @media(max-width:900px){
