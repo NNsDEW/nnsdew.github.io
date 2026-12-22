@@ -109,7 +109,7 @@
     {
       "id": "52ccefcc-07e1-4ad7-8df5-3d3e12e8947e",
       "slug": "bloom",
-      "draft": true,
+      "draft": false,
       "title": "Liquid Bloom",
       "category": "3D-графика",
       "cover": "/images/bloom.webp",
