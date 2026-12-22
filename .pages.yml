@@ -42,6 +42,9 @@ content:
             type: image
             required: true
             description: В сетке виден центр обложки. Внутри проекта видна вся фотография.
+          - name: thumbnail
+            label: Отдельное изображение для карточки
+            type: image
           - name: coverAlt
             label: Что изображено на обложке
             description: Короткое описание для тех, кто пользуется экранным диктором.
