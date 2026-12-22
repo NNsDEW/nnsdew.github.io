@@ -14,7 +14,7 @@ content:
       - name: works
         type: object
         label: Работы
-        description: Перетащи карточки в нужном порядке. Первая работа открывается на главной. После сохранения сайт обновится через GitHub Pages.
+        description: Перетащи карточки в нужном порядке. Вместо серых квадратов появятся обложки. Сними отметку «Скрыть с сайта», чтобы показать демоработу. После сохранения сайт обновится через GitHub Pages.
         list:
           collapsible:
             collapsed: true
@@ -26,6 +26,10 @@ content:
           - name: slug
             type: string
             hidden: true
+          - name: draft
+            label: Скрыть с сайта
+            type: boolean
+            default: false
           - name: title
             label: Название проекта
             type: string
@@ -37,7 +41,7 @@ content:
             label: Обложка
             type: image
             required: true
-            description: Для главного экрана лучше всего подходит горизонтальное фото с главным объектом справа.
+            description: В сетке виден центр обложки. Внутри проекта видна вся фотография.
           - name: coverAlt
             label: Что изображено на обложке
             description: Короткое описание для тех, кто пользуется экранным диктором.
@@ -68,29 +72,38 @@ content:
         label: Фамилия
         type: string
         required: true
-      - name: role
-        label: Подпись под именем на главной
-        type: string
-        required: true
       - name: portrait
-        label: Фотография для раздела «Обо мне»
-        description: Подойдёт вертикальный портрет. На телефоне фотография обрезается по высоте.
+        label: Портрет на главной
         type: image
       - name: portraitAlt
-        label: Описание фотографии
+        label: Описание портрета
         type: string
+      - name: greeting
+        label: Рукописное приветствие
+        type: image
+      - name: role
+        label: Текст под приветствием
+        type: text
+      - name: tools
+        label: Полоска с иконками программ
+        type: image
+      - name: photos
+        label: Фотографии в коллаже по порядку
+        type: image
+        options:
+          multiple: true
+          unique: true
       - name: intro
-        label: Представление
+        label: Обо мне — выделенный текст
         type: text
       - name: bio
-        label: Обо мне
+        label: Образование — выделяй жирное двумя звёздочками с каждой стороны
         type: text
-      - name: note
-        label: Примечание под биографией
-        type: text
-        description: Когда заменишь примеры работ и портрет своими материалами, можешь очистить это поле.
-      - name: footer
-        label: Подпись внизу страницы
+      - name: email
+        label: Публичная почта
+        type: string
+      - name: telegram
+        label: Ник в Telegram без ссылки
         type: string
 settings:
   config: false
