@@ -18,8 +18,8 @@ layout: none
   <link rel="stylesheet" href="./style.css?v=4">
   <script defer src="./vendor/liquid-glass/dist/liquid-glass.min.js"></script>
   <script defer src="./vendor/apple-buttons/apple-buttons.js"></script>
-  <script defer src="./site.js?v=6"></script>
-  <link rel="stylesheet" href="./portfolio.css?v=23">
+  <script defer src="./site.js?v=7"></script>
+  <link rel="stylesheet" href="./portfolio.css?v=24">
 </head>
 <body data-owner="{{ full_name | escape }}">
   <a class="skip" href="#projects">К работам</a>
@@ -34,7 +34,7 @@ layout: none
         </nav>
       </header>
       <div class="artwork">
-        {% if profile.portrait %}<img class="cutout" src="{{ profile.portrait | escape }}" alt="{{ profile.portraitAlt | default: full_name | escape }}" fetchpriority="high">{% endif %}
+        {% if profile.portrait %}<img class="cutout" draggable="false" src="{{ profile.portrait | escape }}" alt="{{ profile.portraitAlt | default: full_name | escape }}" fetchpriority="high">{% endif %}
         {% if profile.greeting %}<img class="hello" src="{{ profile.greeting | escape }}" alt="Привет!">{% endif %}
       </div>
       <p class="statement">{{ profile.role | escape | replace: ' и ', ' и&nbsp;' | replace: 'чаще всего', 'чаще&nbsp;всего' | newline_to_br }}</p>

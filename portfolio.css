@@ -20,8 +20,8 @@ header{position:absolute;left:3.185%;top:3.822cqw;z-index:1;text-align:left;max-
 .menu{display:grid;justify-items:start;margin-top:2.366cqw;font-size:max(15px,1.687cqw);line-height:1.187}
 .menu a,.contact-list a{background:linear-gradient(var(--mint),var(--mint)) left bottom / 0 52% no-repeat;transition:background-size .3s}
 .menu a:hover,.contact-list a:hover{background-size:100% 52%}
-.artwork{position:relative;height:52.59cqw;pointer-events:none}
-.cutout,.hello{position:absolute;object-fit:contain}
+.artwork{position:relative;height:52.59cqw;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.cutout,.hello{position:absolute;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .cutout{width:42.948%;height:48.226cqw;left:28.572%;top:-2.093cqw}
 .cutout:not([src="/images/darya.png"]){top:3cqw;height:36cqw;object-fit:cover;object-position:center 32%;border-radius:3cqw;box-shadow:0 0 0 1.2cqw var(--mint)}
 .hello{width:63.785%;height:20.84cqw;left:21.656%;top:32.12cqw}
@@ -79,7 +79,22 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
  header,.statement,.software{animation:lift .9s var(--ease-out)}
  @keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 }
-@media(min-width:761px){.school-break{display:none}}
+@media(min-width:761px){
+ main{--edge:5%;--gap:2cqw}
+ header{left:var(--edge)}
+ .hello{left:18.1075%}
+ main .statement{padding:0;max-width:90%}
+ #projects h2,.contacts h2{margin-left:var(--edge)}
+ .works,#about{width:calc(100% - 2 * var(--edge));margin-inline:auto}
+ .works{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+ #about,.collage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap)}
+ .collage{grid-column:1/-1;width:100%;margin:0}
+ .portrait-frame:nth-of-type(4){margin:0}
+ main .highlight,main .education{grid-column:1/-1;max-width:none;margin:4cqw 0 0;line-height:1.4}
+ main .education{grid-column:2/-1;text-wrap:balance}
+ main .highlight{grid-column:1/4;text-wrap:balance}
+ .school-break{display:none}
+}
 @media(max-width:760px){
  main .education{letter-spacing:-.014em}
  main h1,main h2{font-size:clamp(24px,5vw,36px)}

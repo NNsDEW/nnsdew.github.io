@@ -3,7 +3,7 @@ if (window.AppleButtons) {
   window.AppleButtons.lean = 4;
 }
 
-for (const frame of document.querySelectorAll('#about .portrait-frame')) {
+for (const frame of document.querySelectorAll('#home .artwork, #about .portrait-frame')) {
   for (const event of ['contextmenu', 'dragstart', 'copy']) {
     frame.addEventListener(event, e => e.preventDefault());
   }
