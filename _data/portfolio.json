@@ -62,7 +62,7 @@
     {
       "id": "8ae45af3-19eb-41bb-bb20-1d3cfe8c63d2",
       "slug": "calendar",
-      "draft": true,
+      "draft": false,
       "title": "Календарь",
       "category": "Графический дизайн",
       "cover": "/images/calendar/1.jpg",
