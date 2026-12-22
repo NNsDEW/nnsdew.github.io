@@ -111,7 +111,16 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
 .case[data-case="skalalab"] h2{font-size:min(9vw,80px)}
 .case .story strong{font-weight:700}
 .works img[src$="/taro/1.jpg"]{object-position:center top}
-.case[data-case="taro"] .zoom{display:block;max-width:clamp(420px,60vh,760px);margin-inline:auto}
+.case[data-case="taro"] .story{padding-block:0 clamp(24px,4vw,60px)}
+.taro-row{display:flex;gap:clamp(10px,1.3vw,24px)}
+.taro-row .zoom{display:block;flex:1 1 0;min-width:0;margin:0;transition:transform .32s ease,box-shadow .32s ease}
+.taro-row .magnify{display:none}
+.taro-row .zoom:is(:hover,:focus-visible){transform:scale(1.09);z-index:1;box-shadow:0 12px 30px #270a2433}
+@media(max-width:800px){
+  .taro-row{overflow-x:auto;scroll-snap-type:x proximity;padding:20px 12px;margin:-20px -12px;scroll-padding:12px}
+  .taro-row .zoom{flex:0 0 min(74%,290px);scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){.taro-row .zoom{transition:none}}
 .case img[src*="/taro/"]{aspect-ratio:auto 3/4}
 .case img[src*="/efir/"]{aspect-ratio:auto 3/2}
 .case .zoom img[src$="/efir/3.jpg"],.lightbox img[src$="/efir/3.jpg"]{aspect-ratio:3.18;object-fit:cover;object-position:center top;height:auto}

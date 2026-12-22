@@ -19,7 +19,7 @@ layout: none
   <script defer src="./vendor/liquid-glass/dist/liquid-glass.min.js"></script>
   <script defer src="./vendor/apple-buttons/apple-buttons.js"></script>
   <script defer src="./site.js?v=5"></script>
-  <link rel="stylesheet" href="./portfolio.css?v=13">
+  <link rel="stylesheet" href="./portfolio.css?v=14">
 </head>
 <body data-owner="{{ full_name | escape }}">
   <a class="skip" href="#projects">К работам</a>
@@ -115,22 +115,27 @@ layout: none
         <h2 id="title-{{ key | escape }}">{{ work.title | escape }}</h2>
         <p>{{ work.category | escape }}</p>
       </div>
+      {% capture cover_link %}
       <a href="{{ work.cover | escape }}" class="zoom" aria-label="Увеличить обложку">
         <img src="{{ work.cover | escape }}" loading="lazy" alt="{{ work.coverAlt | default: work.title | escape }}">
         <span class="magnify glass"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"></path></svg></span>
       </a>
+      {% endcapture %}
+      {% unless key == 'taro' %}{{ cover_link }}{% endunless %}
       {% if work.heading or work.description %}
       <div class="story">
         {% if work.heading %}<h3>{{ work.heading | escape }}</h3>{% endif %}
         {% if work.description %}<p>{% assign parts = work.description | split: '**' %}{% for part in parts %}{% assign bold = forloop.index0 | modulo: 2 %}{% if bold == 1 %}<strong>{{ part | escape }}</strong>{% else %}{{ part | escape | newline_to_br }}{% endif %}{% endfor %}</p>{% endif %}
       </div>
       {% endif %}
+      {% if key == 'taro' %}<div class="taro-row">{{ cover_link }}{% endif %}
       {% for photo in work.gallery %}
       <a href="{{ photo | escape }}" class="zoom" aria-label="Увеличить изображение {{ forloop.index }}">
         <img src="{{ photo | escape }}" loading="lazy" alt="{{ work.title | escape }}, фото {{ forloop.index }}">
         <span class="magnify glass"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"></path></svg></span>
       </a>
       {% endfor %}
+      {% if key == 'taro' %}</div>{% endif %}
       {% if works.size > 1 %}
       {% assign next_index = forloop.index | modulo: works.size %}
       {% assign following = works[next_index] %}
