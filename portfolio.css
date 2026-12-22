@@ -91,7 +91,7 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
  .collage{grid-column:1/-1;width:100%;margin:0}
  .portrait-frame:nth-of-type(4){margin:0}
  main .highlight,main .education{grid-column:1/-1;max-width:none;margin:4cqw 0 0;line-height:1.4}
- main .education{grid-column:2/-1;text-wrap:balance}
+ main .education{grid-column:2/-1;justify-self:end;width:min(100%,26.75em);text-wrap:balance}
  main .highlight{grid-column:1/4;text-wrap:balance}
  .school-break{display:none}
 }
