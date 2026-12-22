@@ -19,7 +19,7 @@ layout: none
   <script defer src="./vendor/liquid-glass/dist/liquid-glass.min.js"></script>
   <script defer src="./vendor/apple-buttons/apple-buttons.js"></script>
   <script defer src="./site.js?v=4"></script>
-  <link rel="stylesheet" href="./portfolio.css?v=4">
+  <link rel="stylesheet" href="./portfolio.css?v=5">
 </head>
 <body data-owner="{{ full_name | escape }}">
   <a class="skip" href="#projects">К работам</a>
@@ -39,7 +39,14 @@ layout: none
       </div>
       <p class="statement">{{ profile.role | escape | newline_to_br }}</p>
       {% if profile.tools %}
-      <div class="software">Работаю в<img src="{{ profile.tools | escape }}" alt="Illustrator, Photoshop, Figma, Gemini, ChatGPT" width="243" height="40"></div>
+      <div class="software">Работаю в
+        <div class="logos">
+          {% assign apps = "Illustrator,Photoshop,Figma,Gemini,ChatGPT" | split: "," %}
+          {% for app in apps %}
+          <span class="logo" title="{{ app }}"><img src="{{ profile.tools | escape }}" alt="{{ app }}" style="object-position: {{ forloop.index0 | times: 25 }}% center"></span>
+          {% endfor %}
+        </div>
+      </div>
       {% endif %}
     </section>
     <section id="projects" aria-labelledby="projects-heading">
@@ -65,15 +72,15 @@ layout: none
           <img loading="lazy" src="{{ photo | escape }}" alt="Дарья Поляк, фотография {{ forloop.index }}">
         {% endfor %}
       </div>
-      {% if profile.intro %}<p class="copy highlight"><span>{{ profile.intro | escape | newline_to_br }}</span></p>{% endif %}
+      {% if profile.intro %}<p class="copy highlight"><mark>{{ profile.intro | escape | newline_to_br }}</mark></p>{% endif %}
       {% if profile.bio %}
-      <p class="copy education">
+      <p class="copy education"><mark>
         {%- assign parts = profile.bio | split: '**' -%}
         {%- for part in parts -%}
           {%- assign bold = forloop.index0 | modulo: 2 -%}
           {%- if bold == 1 -%}<strong>{{ part | escape | newline_to_br }}</strong>{%- else -%}{{ part | escape | newline_to_br }}{%- endif -%}
         {%- endfor -%}
-      </p>
+      </mark></p>
       {% endif %}
     </section>
     <footer class="contacts" id="contacts">

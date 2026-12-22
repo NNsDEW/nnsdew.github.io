@@ -27,7 +27,14 @@ header{position:absolute;left:3.185%;top:3.822cqw;z-index:1;text-align:left;max-
 .hello{width:63.785%;height:20.84cqw;left:21.656%;top:32.12cqw}
 main .statement{max-width:95%;margin:auto;padding-left:1.8cqw}
 .software{margin-top:3.276cqw}
-.software img{width:max(180px,22.11%);margin:1.274cqw auto 0}
+.logos{display:flex;justify-content:space-between;width:clamp(210px,22.11%,243px);margin:1.274cqw auto 0}
+.logo{width:16.8724%;aspect-ratio:41/40;border-radius:17%;outline:2px solid transparent;outline-offset:1px;transition:outline-color .18s,outline-offset .25s,transform .28s var(--ease-out),box-shadow .25s}
+.logo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.logo:is(:hover,:active){outline-color:#45d5ca;outline-offset:3px;box-shadow:0 6px 15px #3ecdc650}
+@media(prefers-reduced-motion:no-preference){
+ .logo:is(:hover,:active){transform:translateY(-4px) scale(1.06) rotate(-4deg)}
+ .logo:nth-child(even):is(:hover,:active){transform:translateY(-4px) scale(1.06) rotate(4deg)}
+}
 #projects{padding:4.276cqw 0 6.55cqw}
 #projects h2{margin-left:4.095%}
 .works{display:grid;width:63.603%;margin:2.91cqw auto 0;grid-template-columns:repeat(3,27.61%);justify-content:space-between;row-gap:9.008cqw}
@@ -43,7 +50,7 @@ main .statement{max-width:95%;margin:auto;padding-left:1.8cqw}
 .collage img:nth-of-type(3){margin-top:4.82cqw;aspect-ratio:256/227}
 .collage img:nth-of-type(4){margin-top:.091cqw;aspect-ratio:215/298}
 main .highlight{margin:4.82cqw 4% 0 3.367%;max-width:none}
-.highlight span{background:var(--mint);padding:0 .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.copy mark{color:inherit;background:linear-gradient(var(--mint),var(--mint)) 0 75% / 100% .85em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
 .education strong{font-weight:600}
 .contacts{padding:1.55cqw 0 10.1cqw}
@@ -72,7 +79,7 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
  .hello{width:89%;height:29cqw;left:7%;top:45cqw}
  main .statement{padding:0 12px;margin-top:12px;text-wrap:balance}
  .software{margin-top:26px}
- .software img{margin-top:12px}
+ .logos{margin-top:12px}
  #projects{padding:56px 0}
  #projects h2,.contacts h2{margin-left:5%}
  .works{width:90%;margin-top:24px;row-gap:5cqw;grid-template-columns:repeat(3,30%)}
