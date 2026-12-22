@@ -1,6 +1,31 @@
 {
   "works": [
     {
+      "id": "47a57d8d-d36a-4aeb-93c0-1f3cf7148178",
+      "slug": "skalalab",
+      "title": "Скалодром «Скалалаб»",
+      "category": "Фирменный стиль · Москва, 2026",
+      "cover": "/images/skalalab/26.png",
+      "coverAlt": "Логотип скалодрома «Скалалаб» на фиолетовом фоне",
+      "heading": "Фирменный стиль для скалодрома в Москве",
+      "description": "**Задача**\nВыделить «Скалалаб» среди других скалодромов. Передать азарт восхождения через ритм ярких цветов, вдохновлённый зацепами на стене.\n\n**Что делали**\n• Разработали концепцию и цветовую палитру.\n• Создали логотип.\n• Подобрали шрифт, разработали графические элементы и леттеринг.\n• Показали фирменный стиль на мокапах.\n\n**Что получилось**\nФормы зацепов и яркая палитра сделали скалодром узнаваемым и на уличных плакатах, и на небольших стикерах. Тот же рисунок мы перенесли на мерч и форму инструкторов.",
+      "gallery": [
+        "/images/skalalab/23.png",
+        "/images/skalalab/24.png",
+        "/images/skalalab/25.png",
+        "/images/skalalab/27.jpg",
+        "/images/skalalab/28.png",
+        "/images/skalalab/29.jpg",
+        "/images/skalalab/30.jpg",
+        "/images/skalalab/31.jpg",
+        "/images/skalalab/32.jpg",
+        "/images/skalalab/33.jpg",
+        "/images/skalalab/34.jpg",
+        "/images/skalalab/35.jpg"
+      ],
+      "draft": false
+    },
+    {
       "id": "52ccefcc-07e1-4ad7-8df5-3d3e12e8947e",
       "slug": "bloom",
       "title": "Liquid Bloom",

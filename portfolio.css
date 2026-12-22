@@ -103,3 +103,7 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
  .works{grid-template-columns:repeat(2,47.5%)}
  .statement br{display:none}
 }
+.works img[src$="/skalalab/26.png"]{object-fit:contain;background:#5b4f9c;width:127%;max-width:none;margin-left:-13.5%}
+.case img[src*="/skalalab/"]{aspect-ratio:auto 16/9}
+.case[data-case="skalalab"] h2{font-size:min(9vw,80px)}
+.case .story strong{font-weight:700}
