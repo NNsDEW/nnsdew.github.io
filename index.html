@@ -93,7 +93,7 @@ layout: none
         <span class="copy-status" role="status"></span>
         <noscript>{{ email | escape }}</noscript>
         {% else %}<span>E-mail</span>{% endif %}
-        {% if telegram != blank and telegram != '' %}<a href="https://t.me/{{ telegram | escape }}">Telegram</a>{% else %}<span>Telegram</span>{% endif %}
+        {% if telegram != blank and telegram != '' %}<a href="https://t.me/{{ telegram | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Telegram (откроется в новой вкладке)">Telegram</a>{% else %}<span>Telegram</span>{% endif %}
       </div>
     </footer>
   </main>
