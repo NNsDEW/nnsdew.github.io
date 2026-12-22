@@ -47,11 +47,12 @@ main .statement{max-width:95%;margin:auto;padding-left:1.8cqw}
 .works a:is(:hover,:focus-visible) span{transform:none}
 #about{padding:4.64cqw 0 10.92cqw}
 .collage{display:grid;width:90.26%;margin-left:4.73%;grid-template-columns:216fr 236fr 256fr 215fr;gap:2.093cqw;align-items:start}
-.collage h2,.collage img:first-of-type{grid-area:1/1}
-.collage img{width:100%;aspect-ratio:236/295;object-fit:cover}
-.collage img:first-of-type{margin-top:9.008cqw;aspect-ratio:216/163}
-.collage img:nth-of-type(3){margin-top:4.82cqw;aspect-ratio:256/227}
-.collage img:nth-of-type(4){margin-top:.091cqw;aspect-ratio:215/298}
+.collage h2,.portrait-frame:first-of-type{grid-area:1/1}
+.portrait-frame{position:relative;width:100%;aspect-ratio:236/295;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.portrait-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.portrait-frame:first-of-type{margin-top:9.008cqw;aspect-ratio:216/163}
+.portrait-frame:nth-of-type(3){margin-top:4.82cqw;aspect-ratio:256/227}
+.portrait-frame:nth-of-type(4){margin-top:.091cqw;aspect-ratio:215/298}
 main .highlight{margin:4.82cqw 4% 0 3.367%;max-width:none}
 .copy mark{color:inherit;background:linear-gradient(var(--mint),var(--mint)) 0 75% / 100% .85em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
@@ -98,8 +99,8 @@ main .education{margin:5.186cqw 4% 0 39.035%;max-width:56cqw}
  .works{width:90%;margin-top:24px;row-gap:5cqw;grid-template-columns:repeat(3,30%)}
  .collage{width:90%;margin:auto;grid-template-columns:1fr 1fr;gap:4cqw;align-items:center}
  .collage h2{align-self:start}
- .collage img:first-of-type{margin-top:12cqw}
- .collage img:nth-of-type(3),.collage img:nth-of-type(4){margin:0}
+ .portrait-frame:first-of-type{margin-top:12cqw}
+ .portrait-frame:nth-of-type(3),.portrait-frame:nth-of-type(4){margin:0}
  main .highlight,main .education{max-width:none;margin:26px 5% 0;line-height:1.45;text-wrap:pretty}
  .highlight br{display:none}
  .contacts{padding:36px 5% calc(96px + env(safe-area-inset-bottom))}
