@@ -15,7 +15,7 @@ main{max-width:1099px;margin:auto;container-type:inline-size;overflow-wrap:anywh
 main p,main .copy,.software{font-size:clamp(16px,1.82cqw,20px);line-height:1.2;margin:0;text-wrap:wrap}
 main h1,main h2{font-size:3.913cqw;line-height:1.21;letter-spacing:0;text-wrap:wrap}
 main h2,.menu,.contact-list{text-transform:uppercase}
-#home{position:relative;text-align:center;overflow:clip}
+#home{position:relative;text-align:center}
 header{position:absolute;left:3.185%;top:3.822cqw;z-index:1;text-align:left;max-width:25%}
 .menu{display:grid;justify-items:start;margin-top:2.366cqw;font-size:max(15px,1.687cqw);line-height:1.187}
 .menu a,.contact-list a{background:linear-gradient(var(--mint),var(--mint)) left bottom / 0 52% no-repeat;transition:background-size .3s}
