@@ -78,7 +78,7 @@ layout: none
         {%- assign parts = profile.bio | split: '**' -%}
         {%- for part in parts -%}
           {%- assign bold = forloop.index0 | modulo: 2 -%}
-          {%- if bold == 1 -%}<strong>{{ part | escape | newline_to_br }}</strong>{%- else -%}{{ part | escape | newline_to_br }}{%- endif -%}
+          {%- if bold == 1 -%}<strong>{{ part | escape | newline_to_br }}</strong>{%- else -%}{{ part | escape | replace: 'некоммерческой', 'некоммер&shy;ческой' | newline_to_br }}{%- endif -%}
         {%- endfor -%}
       </mark></p>
       {% endif %}
